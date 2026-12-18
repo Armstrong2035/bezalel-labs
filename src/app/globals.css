@@ -1,0 +1,447 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens: the technical notebook.
+ *
+ * The page is a sheet from an engineering pad: pale green paper with a dot
+ * grid. Figures sit on lighter sheets with a square grid. Text is in
+ * blue-black technical ink. One ballpoint blue marks the notes on drawings,
+ * and nothing else. This block is the only source of colour, type and
+ * motion values.
+ */
+@theme {
+  --color-*: initial;
+  --color-paper: #ebefe5;
+  --color-plate: #f7f8f3;
+  --color-grid: #e7ece2;
+  --color-grid-major: #d6ddcf;
+  --color-rule: #c6cfbd;
+  --color-stone: #93a08e;
+  --color-graphite: #4b5751;
+  --color-ink: #172131;
+  --color-mark: #2247b0;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-*: initial;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  /* The scale follows the classic 12, 14, 16, 18, 21, 24, 36, 48, 60, 72 steps. */
+  --text-*: initial;
+  --text-display: clamp(3.75rem, 0.9rem + 10.6vw, 10.75rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.012em;
+  --text-statement: clamp(3rem, 1.5rem + 5.4vw, 7rem);
+  --text-statement--line-height: 0.9;
+  --text-statement--letter-spacing: -0.01em;
+  --text-title: clamp(2.25rem, 1.75rem + 2vw, 3.75rem);
+  --text-title--line-height: 0.95;
+  --text-heading: clamp(1.5rem, 1.3rem + 0.85vw, 2.25rem);
+  --text-heading--line-height: 1;
+  --text-lead: clamp(1.1875rem, 1.12rem + 0.3vw, 1.3125rem);
+  --text-lead--line-height: 1.45;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+
+  --ease-pen: cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+/* The page container. All sections align to its edges. */
+@utility wrap {
+  width: 100%;
+  max-width: 86rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/*
+ * Type faces. Archivo has a width axis: condensed and bold for headings,
+ * like the lettering on a technical drawing, and normal width for text.
+ */
+@utility face-condensed {
+  font-stretch: 62.5%;
+  font-weight: 700;
+}
+
+@utility face-narrow {
+  font-stretch: 75%;
+  font-weight: 650;
+}
+
+/* Notes on drawings: slanted, like technical lettering, in ballpoint blue. */
+@utility face-note {
+  font-stretch: 87.5%;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-mark);
+}
+
+/* A plain sheet with an ink frame, for text that sits on the page. */
+@utility sheet {
+  background-color: var(--color-plate);
+  border: 1px solid var(--color-ink);
+}
+
+/* A figure sheet with a square grid: 16px cells, with a heavier line every 80px. */
+@utility plate {
+  background-color: var(--color-plate);
+  background-image:
+    linear-gradient(to bottom, var(--color-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-grid) 1px, transparent 1px);
+  background-size:
+    80px 80px,
+    80px 80px,
+    16px 16px,
+    16px 16px;
+  background-position: -1px -1px;
+  border: 1px solid var(--color-ink);
+}
+
+/* A text link with a thin underline. The underline turns blue on hover. */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--color-stone);
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
+
+  &:hover {
+    color: var(--color-mark);
+    text-decoration-color: currentColor;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-padding-top: 1.5rem;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* From the md breakpoint, the header stays at the top. Anchors clear it. */
+  @media (width >= 48rem) {
+    html {
+      scroll-padding-top: 6rem;
+    }
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /*
+     * A long guide jumps to a chapter at once. A smooth scroll through skipped
+     * chapters stops short, because each chapter grows when it shows.
+     */
+    html:has(.article > .chapter) {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* The dot grid of the notebook page. */
+  body {
+    background-image: radial-gradient(circle at 1px 1px, var(--color-rule) 1px, transparent 1.25px);
+    background-size: 24px 24px;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-kerning: normal;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-mark);
+    color: var(--color-plate);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mark);
+    outline-offset: 3px;
+  }
+
+  /* Diagram lines stay 1px wide at every size. */
+  svg[data-diagram] :is(path, line, rect, circle, polyline) {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+@layer components {
+  /*
+   * The opening drawing draws itself once: each part wipes in, in order.
+   * Without motion, the finished drawing shows at once.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .draw-in {
+      animation: draw-in 0.9s var(--ease-pen) both;
+    }
+
+    .draw-down {
+      animation: draw-down 0.8s var(--ease-pen) both;
+    }
+
+    .fade-in {
+      animation: fade-in 0.5s ease-out both;
+    }
+  }
+
+  @keyframes draw-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes draw-down {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Long-form text on the legal pages. */
+  .legal {
+    max-width: 40rem;
+
+    & h2 {
+      margin-top: 3rem;
+      font-size: var(--text-heading);
+      line-height: var(--text-heading--line-height);
+      font-stretch: 75%;
+      font-weight: 650;
+    }
+
+    & p,
+    & ul {
+      margin-top: 1rem;
+    }
+
+    & ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+
+    & li + li {
+      margin-top: 0.5rem;
+    }
+
+    & a {
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      text-decoration-color: var(--color-stone);
+    }
+
+    & a:hover {
+      color: var(--color-mark);
+    }
+  }
+
+  /*
+   * Long-form writing from MDX. Text keeps a readable measure. Tables use the
+   * full width of the column.
+   */
+  .article {
+    & > :where(p, ul, ol, h2, h3, blockquote),
+    & > .chapter > :where(p, ul, ol, h2, h3, blockquote) {
+      max-width: 40rem;
+    }
+
+    /*
+     * Each chapter is a section (see src/lib/rehype-chapters.mjs). The browser
+     * skips the layout and the paint of a chapter that is far from the screen.
+     * The block size is an estimate until the chapter shows one time. The
+     * values are the mean chapter heights of the guide: on a phone, and with
+     * the full 40rem measure from the md breakpoint.
+     * The padding and the equal negative margin keep the content box the same
+     * width. They give room for focus outlines, which the section clips.
+     */
+    & > .chapter {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 2900px;
+      margin: 0 -0.5rem -0.5rem;
+      padding: 0 0.5rem 0.5rem;
+
+      @media (width >= 48rem) {
+        contain-intrinsic-block-size: auto 2100px;
+      }
+    }
+
+    /* A section keeps the margins of its children inside it. */
+    & > .chapter > :last-child {
+      margin-bottom: 0;
+    }
+
+    & > .chapter:first-child > h2:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    & h2 {
+      margin-top: 5rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--color-ink);
+      font-size: var(--text-heading);
+      line-height: var(--text-heading--line-height);
+      font-stretch: 62.5%;
+      font-weight: 700;
+    }
+
+    & > h2:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    & h3 {
+      margin-top: 2.75rem;
+      font-size: 1.3125rem;
+      line-height: 1.25;
+      font-stretch: 75%;
+      font-weight: 650;
+    }
+
+    & :is(p, ul, ol) {
+      margin-top: 1.25rem;
+    }
+
+    & h2 + :is(p, ul, ol),
+    & h3 + :is(p, ul, ol) {
+      margin-top: 1rem;
+    }
+
+    & ul {
+      list-style: square;
+      padding-left: 1.25rem;
+    }
+
+    & li + li {
+      margin-top: 0.5rem;
+    }
+
+    & li::marker {
+      color: var(--color-stone);
+    }
+
+    & strong {
+      font-weight: 650;
+    }
+
+    & a {
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      text-decoration-color: var(--color-stone);
+      transition: color 160ms ease;
+    }
+
+    & a:hover {
+      color: var(--color-mark);
+    }
+
+    /* Goal statements and formulas, set like a note on a drawing. */
+    & blockquote {
+      margin-block: 2rem;
+      padding: 1rem 1.25rem;
+      border-left: 2px solid var(--color-mark);
+      background-color: var(--color-plate);
+      font-size: var(--text-lead);
+      line-height: 1.4;
+      font-stretch: 87.5%;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--color-mark);
+
+      & strong {
+        font-weight: 500;
+      }
+
+      & p:first-child {
+        margin-top: 0;
+      }
+    }
+
+    & .table-scroll {
+      overflow-x: auto;
+      margin-block: 2rem;
+      border: 1px solid var(--color-ink);
+      background-color: var(--color-plate);
+    }
+
+    & table {
+      width: 100%;
+      min-width: 34rem;
+      border-collapse: collapse;
+      font-size: var(--text-small);
+      line-height: var(--text-small--line-height);
+    }
+
+    & th {
+      padding: 0.625rem 0.875rem;
+      border-bottom: 1px solid var(--color-ink);
+      text-align: left;
+      vertical-align: bottom;
+      font-stretch: 75%;
+      font-weight: 650;
+    }
+
+    & td {
+      padding: 0.625rem 0.875rem;
+      border-top: 1px solid var(--color-rule);
+      vertical-align: top;
+    }
+
+    & :is(th, td) + :is(th, td) {
+      border-left: 1px solid var(--color-rule);
+    }
+
+    /* The first column names the row. On a phone, it keeps room for words. */
+    & :is(th, td):first-child {
+      min-width: 9rem;
+    }
+  }
+}

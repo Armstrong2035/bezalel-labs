@@ -1,0 +1,613 @@
+{/*
+  The guide "Precise, Not Popular". Each "## " heading is a chapter and
+  appears in the table of contents. The McKinsey figures in the introduction
+  come from the 2026 edition. Check them against the report before launch.
+*/}
+
+## Introduction: Precise, not popular
+
+Most organisations now use AI somewhere. Few of them can show that it changed a number that matters.
+
+In McKinsey's 2026 global survey, nearly nine in ten respondents said their organisations use AI regularly. But only 44 percent said they had started to scale it across the business. Only 37 percent could point to any effect on profit. Just 6 percent said AI produced 5 percent or more of their profit. ([McKinsey, The state of AI in 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai))
+
+I see the same pattern when I talk to leaders. The company buys subscriptions. A few teams run pilots. Someone builds a chatbot because a competitor has one. Six months later, the leadership team asks what all of this achieved, and nobody has a clear answer.
+
+The problem is not the technology. The problem is that there is no clear method to decide where AI should go. Without one, organisations do what is popular, not what is precise.
+
+### What precision needs
+
+Precision needs more than AI subscriptions. It needs an audit. The audit starts with a business goal, or with evidence of how work really happens. Then it examines the work in three layers:
+
+- **The interface:** where the work happens.
+- **The data:** what people must know to do the work.
+- **The orchestration:** the rules and judgement that turn that knowledge into action.
+
+McKinsey's 2025 survey looked closely at the small group of companies that get real value from AI, about 6 percent of respondents. They were nearly three times as likely as others to fundamentally redesign individual workflows. They do not just add AI to the work. They change how the work is done. That is what this audit helps you do.
+
+### Why I wrote this
+
+I run Bezalel Labs, an applied AI studio in Nigeria. We build AI products of our own, and we build AI systems for other companies.
+
+This guide adapts established practice, including Google Cloud's guidance on defining generative AI use cases and the field of process mining. It combines them with what I have learned from building these systems. I have kept it short, because you are busy.
+
+### What you will have at the end
+
+If you follow the steps, you will have a ranked list of validated AI opportunities. Each one will be tied to a business goal, backed by evidence, and realistic for your team to deliver. Some of them will not use AI at all. That is a good sign. It means the method is working.
+
+Throughout this guide, I use one fictional company, Lantern Home, to show each step. It is a mid-size retailer with an online store, three shops, and a support team that answers customers mostly on WhatsApp. Its problems are common ones. You may recognise your own business in them.
+
+## Chapter 1: Two ways to find AI opportunities
+
+There are two ways to find AI opportunities in an organisation. Each one is defined by where it starts.
+
+1. **The outcome-led method.** You start with a goal. You study the work that produces it. Then you look for places where AI, or something simpler, can help.
+2. **The discovery-led method.** You start with the records of how work happens: orders, tickets, chats, emails, and call notes. Software helps you find patterns in those records. Then you connect each pattern to a goal.
+
+Both methods rest on the same idea. Opportunities for AI are usually hidden inside work that your people already do, consciously or otherwise. So both methods must study that work. The outcome-led method studies it after the goal is set. The discovery-led method studies it before.
+
+Use the outcome-led method when you already know what you want to improve. Use the discovery-led method when you suspect a problem but cannot say where it is, or when you want to check that you are looking in the right place. Many organisations use both.
+
+The discovery-led method has one rule: **it finds candidates, not decisions.** A pattern in your data does not prove that a workflow has a problem, or that a fix is worth its cost. No candidate goes forward until it is tied to a goal and confirmed by the people who do the work. Without this rule, the discovery-led method gives you what is popular, not what is precise.
+
+### The three layers of work
+
+Both methods describe work in the same way. Every business solves its problems with three layers that work together.
+
+| Layer | What it is | The question to ask |
+| --- | --- | --- |
+| **Interface** | Where the work happens. People talk to people, or people use software: WhatsApp, a phone call, a shop counter, a staff screen, a chatbot. | Where does the request come in, and who answers it? |
+| **Data** | The bottom layer. It holds everything the business knows about the problem: customers, preferences, orders, policies. | What must someone check before they decide? |
+| **Orchestration** | The layer between the other two. It is the rules and judgement that turn knowledge into action at the interface. | How does what we know change what we do? |
+
+Two points about these layers surprise most leaders.
+
+First, **every business has a data layer, even without a database.** If a person must check something before they decide, that thing is data. It may be a spreadsheet, a notebook, or a policy document. Often it is only the memory of your most experienced employee. When that person leaves, part of your data layer leaves with them.
+
+Second, **orchestration is not software.** It is the answer to a simple question: who decides what happens next, and how? In many companies, the answer is "whoever is on shift, based on habit."
+
+### A restaurant shows all three
+
+Think of a busy restaurant.
+
+- **Interface:** the waiter and the customer at the table.
+- **Data:** the recipes, the stock levels, and the head chef's memory of which regular customer has an allergy.
+- **Orchestration:** the ticket system, and the person at the pass who decides which dish goes out first.
+
+No technology is needed to see these layers. And the weak points are easy to spot. If the waiter takes a wrong order, the problem is at the interface. If the kitchen runs out of an ingredient nobody tracked, the problem is in the data. If two tables wait while a third gets served twice, the problem is in the orchestration.
+
+### Lantern Home's three layers
+
+Now look at Lantern Home's customer support.
+
+- **Interface:** customers send questions on WhatsApp and Instagram, call the shops, or walk in. Twelve agents answer on shared WhatsApp phones.
+- **Data:** order details live in the order system. Delivery status lives in a warehouse spreadsheet. Return rules live in a policy document that is two years old. The exceptions live in Funmi's head. She has led the team for nine years.
+- **Orchestration:** agents decide by habit when to escalate. When a delivery is late, an agent messages the warehouse and waits for a reply.
+
+Almost any AI project touches at least one of these layers. Some touch one. Many touch the connections between them. Keep this picture in mind. We will return to it in every chapter.
+
+## Chapter 2: The outcome-led start
+
+In the outcome-led method, you start with a goal. This is not new. It is how good leaders already solve problems.
+
+Imagine your goal is to resolve support requests faster. Before large language models, you might have chosen strategies like these:
+
+- Hire five more support agents.
+- Pay an agency to make your internal problem-solving documents easier to find.
+
+You were not forcing a solution where there was no problem. You knew your problem, and then you found a solution.
+
+The outcome-led method follows the same old pattern. The only difference is that you also look at the problem through the lens of what AI can now do. So your list of first ideas grows:
+
+- Hire five more support agents.
+- Make the internal documents easier to find.
+- Use AI to help agents find answers faster.
+- Use an AI assistant to answer simple, low-risk questions.
+
+Notice two things. First, the old ideas stay on the list. AI options sit next to them. They do not replace them. Second, these are **first guesses, not decisions.** In the next chapters, the audit will test each one. Some will survive. Some will not.
+
+The principle is simple. What are you trying to achieve in your business? And how can AI capabilities make that easier, faster, or cheaper?
+
+### Make the goal complete
+
+"Resolve support requests faster" is a direction, not a goal. A complete goal has five parts:
+
+1. **A measure:** what number will change?
+2. **A baseline:** what is that number today?
+3. **A target:** what should it become?
+4. **A deadline:** by when?
+5. **An owner:** who is responsible for it?
+
+This is the SMART approach that most leaders know: specific, measurable, achievable, relevant, and time-bound. Google Cloud's guidance on defining generative AI use cases makes the same point. Begin with the business goal, then work backward to the best way to use AI. ([Google Cloud](https://docs.cloud.google.com/docs/ai-ml/generative-ai/evaluate-define-generative-ai-use-case))
+
+An AI capability is never the goal. "We need a chatbot" is not a goal. "Cut the median time to resolve a support request from 18 hours to 12 hours by the end of the quarter, without lowering customer satisfaction" is a goal.
+
+### Pick the goal's category
+
+Most business goals fit into one or more of six categories. Each one has a typical measure.
+
+| Category | What it means | Typical measure |
+| --- | --- | --- |
+| **Efficiency** | Things happen faster and with fewer errors | Time per task, error rate |
+| **Productivity** | People achieve more with the same effort | Output per person |
+| **Cost** | A similar or better result with less money | Cost per result |
+| **Experience** | A customer or staff experience becomes easier or more pleasant | Satisfaction, customer effort, repeat rate |
+| **Revenue** | More sales, or more value per customer | Conversion rate, average order value |
+| **Advantage** | Something competitors cannot easily copy | Win rate, market share |
+
+One warning about revenue. In my experience, goals about time and cost are easier to prove than goals about revenue. A faster process shows up quickly in your numbers. More sales depend on many things at once, so it is harder to show what caused the change. This does not mean you should avoid revenue goals. It means you should measure them carefully.
+
+### Lantern Home sets its goal
+
+Tunde, Lantern Home's COO, is tired of complaints about slow replies. He writes the goal down:
+
+> Cut the median time to resolve a support request from 18 hours to 12 hours by the end of next quarter, without lowering customer satisfaction. Owner: Tunde.
+
+Its main category is efficiency. It also touches experience, because customers feel the wait.
+
+Tunde's team already has a list of first guesses: hire more agents, fix the policy document, give agents an AI assistant, and add a chatbot on WhatsApp. He does not choose yet. First, he needs to understand how the work happens today. That is the job of Chapter 4.
+
+## Chapter 3: The discovery-led start
+
+The outcome-led method needs you to know your goal. Sometimes you do not. Or you have a goal, but you suspect the real problem is somewhere you are not looking. In that case, start with the evidence.
+
+### Your business already keeps a record
+
+Every organisation records its work, even if nobody calls it data. Orders, invoices, support tickets, WhatsApp chats, emails, call notes, spreadsheets, and even paper logbooks all show what happened, when, and who did it.
+
+These records are part of your data layer. They are also an honest witness. A process document tells you how work should happen. The records tell you how it does happen.
+
+### The building block: the case
+
+To read the record, you need one simple idea: the **case**. A case is one instance of a workflow, from the moment it starts to the moment it is done. One order is a case. One support request is a case. One job application is a case.
+
+Each step in a case is an **event**. Every event needs three facts:
+
+1. **A case ID:** which case it belongs to.
+2. **An activity:** what happened.
+3. **A timestamp:** when it happened.
+
+Here is one Lantern Home case, a customer asking where her order is:
+
+| Case | Activity | Time |
+| --- | --- | --- |
+| Request 4471 | Customer asks on WhatsApp where her order is | Monday 09:12 |
+| Request 4471 | Agent replies "Let me check" | Monday 10:40 |
+| Request 4471 | Agent messages the warehouse | Monday 10:42 |
+| Request 4471 | Warehouse replies with delivery date | Monday 16:05 |
+| Request 4471 | Agent tells the customer | Tuesday 08:30 |
+
+The customer waited almost a full day. But only a few minutes of that was work. The rest was waiting.
+
+### What the record can show you
+
+The study of these records is called **process mining**. It has three main uses:
+
+- **Discovery:** build a picture of how the work really runs.
+- **Conformance:** compare the documented process with what really happens.
+- **Enhancement:** use what you learned to design a better process.
+
+You can look at the same record from four angles:
+
+| Angle | What it shows | Example question |
+| --- | --- | --- |
+| **Control flow** | The order of the steps | Do agents skip steps, or repeat them? |
+| **Case** | What is true about each case | Are late deliveries slower to resolve? |
+| **Organisation** | Who hands work to whom | How often does work wait for the warehouse? |
+| **Time** | Where work waits | Which step holds the longest delay? |
+
+The time angle is often the most useful for a leader, because waiting time is usually much larger than working time.
+
+These ideas come from the field of process mining. Its main principles are set out in the [Process Mining Manifesto](https://doi.org/10.1007/978-3-642-28108-2_19), published in 2011 by the IEEE Task Force on Process Mining.
+
+### When the record is messy, let AI build the log
+
+Large companies often have clean event logs in their systems. Most mid-size companies do not. Their real record is in chat messages, emails, and spreadsheets.
+
+This is where AI helps before any AI product is built. A language model can read thousands of messages and turn them into events: which case, what happened, and when. It can also group similar messages together, so recurring requests and themes become visible. This grouping is often called clustering.
+
+This step used to need weeks of manual work. Now it can take days.
+
+### Start small: a question and a cutoff point
+
+Do not try to collect everything. Two rules keep this step affordable.
+
+1. **Start with a question.** For example: "Where does support time go?" The question decides which records you need and what counts as an event.
+2. **Pick a cutoff point.** Choose one channel, one workflow, and a few months of history. Make the scope fit your budget. You can widen it later.
+
+Use only records you have permission to use. Customer messages contain personal information. Remove or hide what you do not need, and note where each piece of evidence came from.
+
+### The rule: patterns are candidates
+
+A pattern is not a conclusion. A cluster of messages does not prove a root cause, a cost, or a value. It suggests where to look.
+
+So check every pattern with the people who do the work. They will often explain in five minutes what the data cannot. Then link each confirmed pattern to one of the goal categories from Chapter 2.
+
+### Lantern Home reads its record
+
+Tunde asks the team to export six months of WhatsApp chats from one support phone. The chats are turned into events and grouped by theme.
+
+One theme stands out. About 40 percent of all conversations are some version of "Where is my order?" (illustrative). The time angle shows that most of the delay happens while agents wait for the warehouse to reply.
+
+Tunde takes the finding to Funmi. She confirms it at once, and adds something the data did not show. The warehouse spreadsheet is updated only twice a day, so agents often cannot answer even when they want to.
+
+The pattern links to efficiency (resolution time) and experience (customer effort). Notice that it points to the same goal Tunde set in Chapter 2. The two methods have arrived at the same place: a goal, and a workflow to study. From here on, both methods follow the same steps.
+
+## Chapter 4: Map how the work happens today
+
+You now have a goal and a workflow. Before you change anything, map how the work happens today. Most failed AI projects skip this step. They improve a process that nobody understood.
+
+### Define the workflow and its working output
+
+The unit you study is the workflow, not a department, a software product, or a person. A workflow often crosses several teams.
+
+Answer four questions:
+
+1. **What starts the work?** For example, a customer sends a message.
+2. **What is the working output?** This is what "done" looks like: the result the workflow must deliver before a case can close. Be exact. "Reply to the customer" is not enough. "The customer has a correct answer, and knows when the order will arrive" is a working output.
+3. **Who takes part, and where does the work change hands?** Every handoff is a place where work can wait or lose context.
+4. **What really happens, compared with what the documents say?** Ask the people who do the work. Watch them if you can. If you did the discovery-led start, your records already show this.
+
+The working output matters because it is the target for every option you will design later. A tool that makes replies faster, but does not deliver the working output, has not solved the problem.
+
+### Take an inventory of the three layers
+
+Now go through the three layers one by one. These questions work for manual, partly digital, and fully automated businesses.
+
+**Interface**
+
+- Where does the request come in? List every channel.
+- Who answers, and what information do they need from the customer?
+- Where do customers or staff face delays, confusion, repeated questions, or extra steps?
+
+**Data**
+
+- What must someone know to make the next decision?
+- Where does that knowledge live? Is it accurate, current, easy to reach, and allowed to be used?
+- Which decisions depend on one experienced person's memory?
+
+**Orchestration**
+
+- How does the information decide the next action? Who decides?
+- What triggers an escalation? How are exceptions handled?
+- After an action, what updates the data? Where does work stall, repeat, or lose context?
+
+### Measure as you go
+
+Measurement is not a fourth layer. It runs through all three. Record what matters for your goal: time, frequency, cost, quality, errors, satisfaction, and how often work is handed back or redone.
+
+Mark each number by how you got it: **observed** (from records or watching), **estimated**, or **anecdotal** (someone told you). You will need this later, when you decide how much to trust each finding.
+
+### Lantern Home's map
+
+Tunde's team writes down the workflow:
+
+- **Start:** a customer sends a question on any channel.
+- **Working output:** the customer has a correct answer, and knows what happens next and when.
+- **Handoffs:** customer to agent, agent to warehouse, warehouse back to agent, and sometimes agent to Funmi.
+
+Then they take the three-layer inventory:
+
+| Layer | What they found | How they know |
+| --- | --- | --- |
+| Interface | Four channels. Agents switch between shared phones. Customers repeat their order number several times. | Observed |
+| Data | Delivery status is in a spreadsheet updated twice a day. The return policy is outdated, so agents ask Funmi about exceptions. | Observed, and confirmed by Funmi |
+| Orchestration | No clear rule for escalation. Agents message the warehouse one request at a time and wait. | Observed in the chat records |
+
+The map already changes the picture. The slow replies are visible at the interface. But the causes seem to sit in the data and the orchestration. The next chapter tests that idea.
+
+## Chapter 5: Find the root cause, not the symptom
+
+The problem you see is rarely the problem you have. A slow reply is visible at the interface. But the cause may be missing knowledge in the data layer, or a broken handoff in the orchestration. If you fix only what you see, you add speed to a process that is still broken.
+
+This is why so many chatbot projects disappoint. The company puts AI at the interface, where the symptom is. The real cause sits one layer down, and the chatbot cannot reach it.
+
+### Trace each symptom through the layers
+
+For each symptom, ask which layer could cause it, and what evidence would prove it.
+
+| Symptom | Possible causes, by layer | Evidence to look for |
+| --- | --- | --- |
+| Slow replies | Interface: staff switch between many tools. Data: the answer is scattered across systems. Orchestration: approvals happen one after another. | Conversation samples, wait times between steps, how staff reach the information |
+| Inconsistent answers | Data: guidance is out of date. Orchestration: rules are unwritten, so each person decides differently. | Policy versions, records of exceptions, interviews with staff |
+| Too many escalations | Orchestration: nobody knows who can decide what. Data: staff lack context. | Number of escalations, case histories, written decision rules |
+| Lost sales or leads | Interface: customer intent is not captured. Data: records are disconnected. Orchestration: follow-up is late. | Enquiry logs, pipeline records, conversion rates |
+
+### Choose the right tool to find the evidence
+
+Match the method to the evidence you have.
+
+- **Interviews and observation** reveal context: why people do what they do.
+- **Process mining** works when you have structured events with case IDs and timestamps.
+- **Task observation** suits repetitive work done on screens.
+- **AI-based grouping of messages** finds recurring themes in chats and emails.
+
+Use the last one with care. A theme suggests where to look. It does not prove a root cause, a cost, or a value. Confirm every finding with people and with operational records.
+
+### Write the problem statement
+
+End this step with short problem statements. A good problem statement names the friction, the layer where it starts, and the evidence. It does not name a solution.
+
+- **Weak:** "We need a chatbot for order questions."
+- **Strong:** "Customers wait about a day for order updates, because delivery status is updated only twice a day and agents must ask the warehouse for each order. Evidence: six months of chat records and the warehouse process."
+
+The weak version has already decided the answer. The strong version leaves room for the best answer, which may not involve AI.
+
+### Lantern Home's problem statements
+
+Tunde's team writes three problem statements.
+
+1. **Order-status delay (data and orchestration).** Delivery status is updated twice a day, and agents ask the warehouse one order at a time. Most of the wait comes from here.
+2. **Inconsistent return answers (data).** The return policy is two years old. Agents ask Funmi about exceptions, so answers depend on whether she is available.
+3. **Repeated questions (interface).** Customers must give their order number several times, because conversations move between shared phones.
+
+None of these says "we need AI." That decision comes in the next chapter.
+
+## Chapter 6: Design the options, AI and non-AI
+
+For each problem statement, list several options before you choose. Always include options that do not use AI. If a simpler option works well enough, it will usually be cheaper, faster, and safer.
+
+### The ladder of options
+
+Consider these, from simplest to most complex:
+
+1. **Remove or simplify a step.** Sometimes the best fix is to stop doing something.
+2. **Conventional software or an integration.** Connect two systems. Send an automatic notification. Add a form.
+3. **Predictive machine learning.** A model that forecasts or classifies, for example which orders will be late.
+4. **Generative AI assistance.** A model that drafts, summarises, or answers, with a person in control.
+5. **Controlled automation or agents.** AI that takes actions on its own, within strict limits.
+
+Each step up the ladder adds power, but also cost, risk, and effort to maintain. Climb only as high as the problem needs.
+
+### Predictive or generative?
+
+This choice affects cost and time. Many generative AI uses can start quickly with existing models: drafting replies, searching documents, summarising messages. Predictive goals, like forecasting demand or spotting fraud, usually need your own historical data and a model trained on it. That takes more time, more data, and more money. Sometimes a generative model can be adapted for a predictive task, but test that carefully.
+
+The question for a leader is simple: does this problem need the AI to **create** something, or to **predict** something? The answer changes your budget and your timeline.
+
+### Four ways AI can help at the interface
+
+When the problem shows up at the interface, ask which of these you really need:
+
+- **Replace a repeatable task,** so people stop doing it.
+- **Speed up access to existing knowledge,** so people answer faster.
+- **Improve what customers can find themselves,** for example a better FAQ.
+- **Improve the guidance staff use,** for example keep manuals up to date.
+
+These lead to very different projects. Most leaders assume the first. Often, the second or fourth delivers more with less risk.
+
+### Target the right layer
+
+Match each option to the layer where the root cause sits.
+
+- **Interface:** guided intake forms, clearer status updates, better routing, conversational assistance.
+- **Data:** combine, organise, and update knowledge, and capture what lives only in people's heads.
+- **Orchestration:** automate routine steps, write down decision rules, support decisions, route exceptions, and keep context at every handoff.
+
+### Use what you already pay for
+
+Before you buy or build, check what you already have. Many companies already pay for AI assistants inside their office software, but use only a fraction of what they can do. The same audit can show where those tools fit. Sometimes the best option is to use an existing tool well. Sometimes the right answer is to build, because no product fits your workflow. Decide based on the problem, not on the vendor.
+
+### Lantern Home's options
+
+| Problem | Options |
+| --- | --- |
+| Order-status delay | A. Update delivery status in real time and send customers automatic order-status messages (no AI). B. Give agents an AI assistant that looks up order and delivery status. C. Let a WhatsApp chatbot answer order questions. |
+| Inconsistent return answers | D. Rewrite the return policy with Funmi, including the exceptions (no AI). E. Give agents AI answers grounded in the updated policy, with the source shown. F. Let an AI agent approve refunds on its own. |
+| Repeated questions | G. Move to one shared inbox with customer history (no AI). |
+
+Notice that option E depends on option D. AI grounded in an outdated policy will give outdated answers faster. Fixing the data layer often comes before any AI.
+
+## Chapter 7: Validate before you invest
+
+A promising idea is not an approved investment. Before you rank any option, check that it holds up. This step is cheap, and it saves the most money.
+
+### Five checks
+
+1. **Confirm the problem.** Show the problem statement to the people who own and run the workflow. Do they agree? What did you miss?
+2. **Size it.** How often does the problem happen? How much time does it take? What does it cost when it goes wrong? Use the observed numbers from Chapter 4 where you can.
+3. **Check the prerequisites.** Is the data available, accurate, and allowed to be used? Are there privacy rules? How reliable must the solution be? What else does it depend on?
+4. **Explain how it moves the goal.** Write one sentence: "This option improves our measure because..." If you cannot finish the sentence, the option is not ready.
+5. **Design a small test.** Define a test that takes weeks, not months. Set a clear threshold before you start: the result that would make you continue, and the result that would make you stop.
+
+Until an option passes its test, call it a hypothesis. Be honest about this in every report to the board.
+
+### Check the human cost
+
+AI can make work faster and worse at the same time. A tool that removes the interesting parts of a job, or that people do not trust, can lower morale and quality even while a speed number improves. Ask the people who will use it: what would this change about your work? Their answer is part of the validation.
+
+### Keep an opportunity register
+
+Record every option in one register, with its status: **unverified, under validation, validated,** or **rejected.** The template is in the appendix. The register stops good ideas from being lost, and stops weak ideas from coming back without new evidence.
+
+### Lantern Home validates its options
+
+- **Option A (automatic order-status messages):** the warehouse confirms it can update delivery status in real time with a small change to its process. A two-week test on one product line is agreed. Threshold: order-status questions must fall by at least a third.
+- **Option E (AI answers grounded in the policy):** this depends on option D. Funmi agrees to rewrite the policy first. Then a pilot with three agents.
+- **Option F (an AI agent that approves refunds):** the finance team rejects it for now. Wrong refunds cost money and cannot easily be reversed. Status: rejected until the policy and the data are reliable.
+
+Tunde now has a set of validated options. The next step is to decide which to do first.
+
+## Chapter 8: Prioritise
+
+You now have validated options. You cannot do them all at once. This chapter gives you a simple way to rank them: remove weak options, score the rest, place them on a map, then choose.
+
+### Step 1: Pass four gates
+
+An option is scored only if it passes all four gates. If it fails one, it goes back to validation.
+
+1. **Validated problem.** The workflow owner confirms the problem, and there is evidence.
+2. **Owner and baseline.** A named person owns the measure, and you know its current value.
+3. **Data access.** The data exists, you can reach it, and you are allowed to use it.
+4. **Acceptable risk.** There is no risk you cannot reduce, such as a legal or safety risk with no fix.
+
+### Step 2: Score four factors from 1 to 5
+
+For risk and investment, a high score means good: low risk and low cost. So a higher total is always better.
+
+| Factor | 1 | 3 | 5 |
+| --- | --- | --- | --- |
+| **Value:** how much the measure moves, and how often | Rare, small effect | Weekly, a visible change | Daily, moves the main goal a lot |
+| **Feasibility:** data, process, and skills | Data is scattered, rules unclear, nobody can run it | Data needs cleanup, rules mostly clear | Data is clean, rules are clear, the team can run it |
+| **Risk:** what happens if it fails | Errors hurt customers, money, or legal standing, and are hard to reverse | Errors are visible but easy to fix | Errors are internal and easy to undo |
+| **Investment:** money, time, and running cost | Over 6 months, a new platform, high monthly cost | 1 to 3 months, some new tools | Under a month, uses tools you already pay for |
+
+Then apply a **confidence multiplier** for the strength of the evidence:
+
+| Evidence | Multiplier |
+| --- | --- |
+| Anecdotes only | 0.6 |
+| Interviews with several people | 0.8 |
+| Measured data from records | 1.0 |
+
+### Step 3: Calculate the priority score
+
+> **Priority = (2 × Value + Feasibility + Risk + Investment) × Confidence**
+
+The highest possible score is 25. Value counts twice, because the method starts with the goal. Confidence lowers scores that rest on weak evidence, so a good story cannot beat good data.
+
+The weights are a starting point. A business that must avoid risk, such as a bank, can count risk twice instead. And scores are judgements. Ask two or three people to score each option separately, then compare. A big disagreement means you need more evidence.
+
+### Step 4: Place on the map, then choose
+
+Place each option by its value and its ease. Ease is the average of feasibility and investment. A score of 4 or more counts as higher.
+
+|  | Lower ease | Higher ease |
+| --- | --- | --- |
+| **Higher value** | Strategic bets | Quick wins |
+| **Lower value** | Avoid | Fill-ins |
+
+Start with one or two quick wins. They build trust and show results early. Then choose one strategic bet. Do not start with a strategic bet. A slow first project makes the organisation lose faith in the whole programme.
+
+### Lantern Home ranks its options
+
+All scores are illustrative.
+
+| Option | Value | Feasibility | Risk | Investment | Confidence | Score | Map |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A. Real-time status and automatic order-status messages (no AI) | 4 | 5 | 5 | 5 | 1.0 | **23.0** | Quick win |
+| G. One shared inbox with customer history (no AI) | 3 | 4 | 5 | 4 | 1.0 | **19.0** | Fill-in |
+| D. Rewrite the return policy with Funmi (no AI) | 3 | 5 | 5 | 5 | 0.8 | **16.8** | Fill-in |
+| E. AI answers grounded in the updated policy | 4 | 3 | 3 | 3 | 0.8 | **13.6** | Strategic bet |
+| B. AI assistant that looks up order status for agents | 3 | 3 | 4 | 3 | 0.8 | **12.8** | Avoid for now |
+| C. WhatsApp chatbot for order questions | 4 | 3 | 3 | 3 | 0.6 | **10.2** | Strategic bet, weak evidence |
+
+The top three options do not use AI. That is not a failure. It is the method working. Order-status messages remove most of the problem before any AI is needed. The policy rewrite fixes the data layer, which makes option E possible.
+
+So Tunde's plan is clear. Launch option A first. Run options D and G alongside it. Then pilot option E as the strategic bet. The chatbot waits until there is better evidence that customers want it.
+
+## Chapter 9: Measure the return, and watch after launch
+
+The first question your board will ask is: "What did we get for this?" Plan the answer before you start, not after.
+
+### Measure the return
+
+You need five numbers for each project:
+
+1. **The baseline:** the measure before the change. You set this in Chapter 2.
+2. **The result:** the measure after the change, from the same source and over a similar period.
+3. **The value of the change:** turn the difference into money or time. Hours saved times the cost of an hour. Fewer errors times the cost of an error. Extra sales times the margin.
+4. **The cost to build:** people, tools, and outside help.
+5. **The cost to run:** licences, model usage, maintenance, and the time staff spend checking the output.
+
+Then calculate the payback period:
+
+> **Payback period = cost to build ÷ (monthly value − monthly cost to run)**
+
+A project that pays back in three months is easy to defend. A project that never covers its running cost is not a success, however impressive the demo.
+
+Two warnings. First, compare like with like. A change measured in a quiet month can look better than it is. Second, count only value you can see in the numbers. "Staff feel more productive" is welcome, but it is not a return.
+
+### Lantern Home's return
+
+All numbers are illustrative.
+
+About 2,000 support conversations arrive each week, and about 40 percent are order-status questions. Each one takes an agent about six minutes of work across the conversation. After option A launches, order-status questions fall by half. That saves about 40 hours of agent time each week, which is about one full-time agent. The median resolution time falls from 18 hours to 13 hours.
+
+The build cost is small: a change to the warehouse process and an automatic message. The running cost is the messaging fee. Option A pays back in weeks. Tunde has a quick win, and a number to show the board.
+
+### After launch: watch for drift
+
+Launch is not the end. Work changes, and the solution must keep up.
+
+Watch two numbers every month: the goal measure, and whether the working output is still delivered. If either one slips, investigate.
+
+The most common reason is **drift**. The process changes, but the solution does not. A new product line arrives with different delivery times. A new channel opens. A policy changes. The AI answers are now based on yesterday's reality.
+
+AI makes drift more likely, not less. When you add AI to a workflow, people change how they work around it. So the map you made in Chapter 4 slowly becomes out of date. Plan for this:
+
+- **Name an owner** for each solution after launch, not only during the project.
+- **Review monthly** for the first six months, then every quarter.
+- **Update the source data** whenever a policy, a price, or a process changes.
+- **Set a stop rule.** Decide in advance what result would make you pause or remove the solution. Removing a tool that no longer helps is good management, not failure.
+
+### Lantern Home, three months later
+
+Lantern Home launches a new furniture line with longer delivery times. Within two weeks, order-status questions rise again. The monthly review catches it. The automatic messages did not include the new delivery times. The fix takes one day, because Tunde named an owner and a review rhythm at launch.
+
+The pilot of option E is now running with three agents. Funmi's rewritten policy is the source for every AI answer. Answers are now consistent, even on the days Funmi is not there. Part of the data layer that lived only in her head is now written down.
+
+## Chapter 10: What to do on Monday
+
+You do not need a large programme to start. You need one goal, one workflow, and a few honest weeks of work. Here is a plan for your first month.
+
+### Week 1: Choose the goal
+
+- [ ] Pick one measure that matters to the business this year.
+- [ ] Write down the baseline, the target, the deadline, and the owner.
+- [ ] Name the workflow that produces it.
+- [ ] If you are not sure where the problem is, choose a question and export a few months of records for the discovery-led start.
+
+### Week 2: Map the work
+
+- [ ] Define the working output: what "done" looks like.
+- [ ] Take the three-layer inventory: interface, data, and orchestration.
+- [ ] Talk to the people who do the work. Find the knowledge that lives only in someone's head.
+
+### Week 3: Find the causes and the options
+
+- [ ] Write two or three problem statements, with evidence and no solutions.
+- [ ] List options for each one, including at least one that does not use AI.
+- [ ] Check what you already pay for before you buy anything new.
+
+### Week 4: Validate and decide
+
+- [ ] Run the five checks for each option.
+- [ ] Score the options with the rubric, and place them on the map.
+- [ ] Choose one quick win. Agree a small test, a threshold, and an owner.
+
+At the end of the month, you will have something most organisations do not: a clear reason for every AI decision you make. Some of your best opportunities will not use AI at all. The ones that do will be precise, not popular.
+
+### If you want help
+
+At Bezalel Labs, we run this audit with leadership teams, and then we build what it supports. We start with one goal and one workflow. If you want help, [tell us which number you want to move](/#contact).
+
+## Appendix
+
+### The opportunity register
+
+Use one row per option. Keep it in a shared spreadsheet that the whole team can see.
+
+| Field | What to record |
+| --- | --- |
+| Opportunity ID and workflow | A unique reference, and the workflow it belongs to |
+| Business goal | The measure this option should move |
+| Observed problem | The specific friction, not a proposed feature |
+| Layer | Interface, data, or orchestration |
+| Evidence and confidence | Links to the evidence. Observed, estimated, or anecdotal. |
+| Options considered | The AI and non-AI alternatives |
+| Value hypothesis | How often it happens × how much it costs × the likely improvement, with assumptions |
+| Risks and dependencies | Data quality, access, privacy, safety, cost, integration, and adoption |
+| Validation action | The test, interview, or measurement still needed |
+| Priority score | From the rubric in Chapter 8 |
+| Status | Unverified, under validation, validated, or rejected |
+
+### Where other organisations find opportunities
+
+Common areas for AI use include IT, knowledge management, software engineering, service operations, product development, marketing and sales, HR, legal and compliance, strategy and finance, supply chain and inventory, and manufacturing. Use this list for ideas, not as a shortcut. The audit still decides what is right for you.
+
+### Sources
+
+- McKinsey & Company, [The state of AI in 2026: On the road to ROI](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai). Published August 2026. Survey of 1,719 participants in 97 countries, fielded 4 May to 8 June 2026.
+- McKinsey & Company, [The state of AI in 2025: Agents, innovation, and transformation](https://www.mckinsey.com/~/media/mckinsey/business%20functions/quantumblack/our%20insights/the%20state%20of%20ai/the-state-of-ai-in-2025-vf.pdf). Published 5 November 2025. Survey of 1,993 participants in 105 countries, fielded 25 June to 29 July 2025.
+- Google Cloud, [Evaluate and define your generative AI business use case](https://docs.cloud.google.com/docs/ai-ml/generative-ai/evaluate-define-generative-ai-use-case). The outcome-led method adapts this guidance.
+- IEEE Task Force on Process Mining, [Process Mining Manifesto](https://doi.org/10.1007/978-3-642-28108-2_19). In Business Process Management Workshops, BPM 2011, Lecture Notes in Business Information Processing, volume 99. Springer, 2012.
